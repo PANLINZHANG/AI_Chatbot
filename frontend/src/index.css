@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", monospace;
+  --color-deep-base: #020617;
+  --color-deep-mid: #0a1628;
+  --color-deep-accent: #0c2047;
+}
+
+html,
+body {
+  margin: 0;
+  background: #020617;
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── App background: always deep blue ── */
+.app-bg {
+  background: linear-gradient(
+    145deg,
+    #020617 0%,
+    #0a1628 35%,
+    #0c2047 65%,
+    #071428 100%
+  );
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(30, 100, 200, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 100, 200, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 15%, transparent 100%);
+}
+
+/* ── Glass panels (deep blue tint) ── */
+.glass-sidebar {
+  background: rgba(6, 16, 40, 0.82);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  border-right: 1px solid rgba(40, 100, 200, 0.15);
+  box-shadow: inset -1px 0 0 rgba(30, 80, 180, 0.08);
+}
+
+.glass-header {
+  background: rgba(4, 12, 32, 0.75);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border-bottom: 1px solid rgba(40, 100, 200, 0.15);
+}
+
+.glass-input {
+  background: rgba(4, 12, 32, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(40, 100, 200, 0.15);
+}
+
+.glass-card {
+  background: rgba(8, 20, 50, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(40, 100, 200, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(20, 60, 140, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Glow utilities ── */
+.glow-text {
+  background: linear-gradient(135deg, #38bdf8, #818cf8, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(56, 130, 220, 0.45), rgba(99, 102, 241, 0.45));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.btn-cyber {
+  background: linear-gradient(135deg, #0369a1, #4338ca);
+  box-shadow:
+    0 0 20px rgba(30, 100, 220, 0.3),
+    0 4px 12px rgba(67, 56, 202, 0.25);
+  transition: all 0.25s ease;
+}
+
+.btn-cyber:hover:not(:disabled) {
+  box-shadow:
+    0 0 28px rgba(30, 100, 220, 0.45),
+    0 6px 16px rgba(67, 56, 202, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-cyber:disabled {
+  opacity: 0.35;
+  box-shadow: none;
+}
+
+.btn-new-chat {
+  background: linear-gradient(135deg, rgba(30, 100, 220, 0.12), rgba(67, 56, 202, 0.1));
+  border: 1px solid rgba(40, 100, 200, 0.28);
+  transition: all 0.25s ease;
+}
+
+.btn-new-chat:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(30, 100, 220, 0.2), rgba(67, 56, 202, 0.16));
+  border-color: rgba(56, 130, 220, 0.45);
+  box-shadow: 0 0 20px rgba(30, 100, 220, 0.15);
+}
+
+.conv-active {
+  background: linear-gradient(135deg, rgba(30, 100, 220, 0.18), rgba(67, 56, 202, 0.14));
+  border: 1px solid rgba(56, 130, 220, 0.35);
+  box-shadow: 0 0 16px rgba(30, 100, 220, 0.12);
+}
+
+.user-bubble {
+  background: linear-gradient(135deg, #0369a1 0%, #4338ca 100%);
+  box-shadow:
+    0 4px 20px rgba(30, 100, 220, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.assistant-avatar {
+  background: linear-gradient(135deg, #0c2047, #1e1b6e);
+  box-shadow: 0 0 16px rgba(67, 56, 202, 0.35);
+  border: 1px solid rgba(56, 130, 220, 0.3);
+}
+
+.user-avatar {
+  background: linear-gradient(135deg, #0369a1, #4338ca);
+  box-shadow: 0 0 16px rgba(30, 100, 220, 0.35);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(30, 100, 220, 0.35), 0 0 40px rgba(67, 56, 202, 0.15); }
+  50% { box-shadow: 0 0 32px rgba(30, 100, 220, 0.55), 0 0 60px rgba(67, 56, 202, 0.25); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Markdown prose overrides */
+.prose pre {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.prose code.hljs {
+  padding: 0;
+  background: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(40, 100, 200, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 130, 220, 0.55);
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+}
